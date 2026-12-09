@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K OFFICIAL TRADING</title>
+
+<style>
+:root{
+--bg:#090b0e;
+--panel:#11151b;
+--panel2:#171d25;
+--line:#252c35;
+--red:#ff3548;
+--green:#37e58b;
+--white:#f4f6f9;
+--muted:#87919f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+width:245px;background:#0d1117;border-right:1px solid var(--line);
+padding:25px 15px;position:fixed;top:0;bottom:0;left:0;
+display:flex;flex-direction:column;z-index:10;
+}
+.brand{font-size:20px;font-weight:900;padding:5px 12px 30px;color:white}
+.brand span{color:var(--red)}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.menu-title{font-size:10px;color:#596575;letter-spacing:2px;padding:12px}
+.menu button{
+width:100%;padding:13px 14px;margin:3px 0;
+border:0;border-radius:8px;text-align:left;
+background:transparent;color:#aeb8c5;font-size:13px;
+transition:.2s;
+}
+.menu button:hover,.menu button.active{
+background:#202932;color:var(--green);
+}
+.menu button span{display:inline-block;width:27px}
+.sidebar-bottom{margin-top:auto;padding:15px 12px;color:var(--muted);font-size:11px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{
+height:75px;padding:0 30px;border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;
+background:#0d1117;position:sticky;top:0;z-index:5;
+}
+.topbar h3{font-size:15px}
+.topbar p{font-size:11px;color:var(--muted);margin-top:4px}
+.status{color:var(--green);font-size:11px}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page{display:none;animation:appear .35s}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.welcome{
+padding:35px;border:1px solid #35252a;border-radius:15px;
+background:radial-gradient(ellipse at 85% 30%,#3b161e,transparent 50%),#14151b;
+margin-bottom:25px;
+}
+.welcome .tag{color:var(--red);letter-spacing:3px;font-size:10px}
+.welcome h1{font-size:clamp(27px,4vw,43px);margin:13px 0}
+.welcome h1 span{color:var(--green)}
+.welcome p{color:var(--muted);font-size:13px}
+.btn{
+padding:11px 17px;border:0;border-radius:7px;
+background:var(--red);color:white;font-weight:bold;
+margin:8px 5px 0 0;
+}
+.btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.btn.green{background:var(--green);color:#07130c}
+.btn.secondary{background:#242c36;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.stat,.box,.trade-card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:11px;padding:19px;
+}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:25px;margin-top:10px}
+.green-text{color:var(--green)}
+.red-text{color:var(--red)}
+.muted{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 15px}
+.section-head h2{font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.trade-card h3{font-size:17px;margin-bottom:8px}
+.trade-card p{color:var(--muted);font-size:12px;margin:7px 0}
+.badge{display:inline-block;padding:5px 9px;border-radius:5px;background:#123425;color:var(--green);font-size:10px;font-weight:bold}
+.badge.short,.badge.loss{background:#381b22;color:#ff7783}
+.badge.running{background:#302b17;color:#f4d66a}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:550px;font-size:12px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:normal;background:#151b22}
+td{color:#dce2e9}
+.formbox{max-width:750px;background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:12px;margin:18px 0}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{
+width:100%;background:#090e14;border:1px solid #303b48;
+padding:12px;color:white;border-radius:6px;margin-top:5px;
+}
+textarea{min-height:90px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
+.course-card{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.course-card h3{margin:13px 0;color:var(--green)}
+.course-card p{font-size:12px;color:var(--muted)}
+.course-card .number{font-size:30px;color:#343d49;font-weight:bold}
+.mobile-menu{display:none}
+footer{text-align:center;color:#647080;font-size:11px;padding:25px}
+@media(max-width:950px){
+.sidebar{width:205px}
+.main{margin-left:205px;width:calc(100% - 205px)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.sidebar{
+width:260px;left:-270px;transition:.25s;
+box-shadow:10px 0 35px #0008;
+}
+.sidebar.open{left:0}
+.main{margin-left:0;width:100%}
+.topbar{height:65px;padding:0 15px}
+.mobile-menu{display:block;background:#202932;color:white;border:0;padding:9px 12px;border-radius:6px}
+.content{padding:17px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{padding:13px}
+.stat strong{font-size:20px}
+.welcome{padding:23px}
+.formgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+<div class="brand">K<span>OT.</span><small>OFFICIAL TRADING</small></div>
+
+<div class="menu">
+<p class="menu-title">MAIN MENU</p>
+<button class="active" data-tab="overview"><span>◈</span> Overview</button>
+<button data-tab="signals"><span>↗</span> Live Signals</button>
+<button data-tab="history"><span>◷</span> Signal History</button>
+<button data-tab="results"><span>▤</span> Trading Results</button>
+
+<p class="menu-title">LEARNING CENTER</p>
+<button data-tab="analysis"><span>⌁</span> Market Analysis</button>
+<button data-tab="courses"><span>▣</span> Courses</button>
+
+<p class="menu-title">ACCOUNT</p>
+<button data-tab="profile"><span>♙</span> My Account</button>
+<button data-tab="adminLogin"><span>⚙</span> Admin Login</button>
+<button data-tab="admin" id="adminMenu" style="display:none"><span>▦</span> Admin Panel</button>
+</div>
+
+<div class="sidebar-bottom">
+K OFFICIAL TRADING<br>
+Trade Smart. Stay Focused.
+</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" onclick="toggleMenu()">☰</button>
+<div><h3 id="pageTitle">Overview</h3><p>Welcome to your trading terminal</p></div>
+</div>
+<div class="status">● SYSTEM ONLINE</div>
+</div>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+<section class="page active" id="overview">
+<div class="welcome">
+<p class="tag">K OFFICIAL TRADING COMMUNITY</p>
+<h1>WELCOME TO YOUR<br><span>TRADING TERMINAL.</span></h1>
+<p>Explore signals, analyse the market and improve your trading knowledge.</p>
+<button class="btn green" onclick="openTab('signals')">Explore Signals →</button>
+<button class="btn secondary" onclick="openTab('courses')">Learn Trading</button>
+</div>
+
+<div class="grid">
+<div class="stat"><small>TOTAL SIGNALS</small><strong id="totalSignals">0</strong></div>
+<div class="stat"><small>PROFIT RESULTS</small><strong class="green-text" id="totalWins">0</strong></div>
+<div class="stat"><small>LOSS RESULTS</small><strong class="red-text" id="totalLoss">0</strong></div>
+<div class="stat"><small>ACTIVE SIGNALS</small><strong id="activeSignals">0</strong></div>
+</div>
+
+<div class="section-head"><h2>Latest Signals</h2><button class="btn secondary" onclick="openTab('signals')">View All</button></div>
+<div id="overviewSignals" class="cards"></div>
+
+<div class="section-head"><h2>Our Trading Academy</h2></div>
+<div class="cards">
+<div class="course-card"><div class="number">01</div><h3>Basic Trading</h3><p>Start your crypto trading journey.</p></div>
+<div class="course-card"><div class="number">02</div><h3>Technical Analysis</h3><p>Learn professional chart analysis.</p></div>
+<div class="course-card"><div class="number">03</div><h3>Advanced SMC</h3><p>Explore institutional trading concepts.</p></div>
+</div>
+</section>
+
+<!-- LIVE SIGNALS -->
+<section class="page" id="signals">
+<div class="section-head"><h2>Live Trading Signals</h2><span class="badge">SIGNALS</span></div>
+<p class="muted">Trading ideas and trade setups.</p>
+<div id="liveSignals" class="cards" style="margin-top:20px"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+<div class="section-head"><h2>Signal History</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>PAIR</th><th>TYPE</th><th>ENTRY</th><th>STOP LOSS</th><th>TARGET</th><th>STATUS</th></tr></thead>
+<tbody id="historyRows"></tbody>
+</table></div>
+</section>
+
+<!-- RESULTS -->
+<section class="page" id="results">
+<div class="section-head"><h2>Trading Results</h2></div>
+<div class="grid">
+<div class="stat"><small>PROFIT RECORDS</small><strong class="green-text" id="resultProfit">0</strong></div>
+<div class="stat"><small>LOSS RECORDS</small><strong class="red-text" id="resultLoss">0</strong></div>
+</div>
+<div id="resultCards" class="cards"></div>
+</section>
+
+<!-- ANALYSIS -->
+<section class="page" id="analysis">
+<div class="section-head"><h2>Market Analysis</h2></div>
+<div class="cards">
+<div class="trade-card"><span class="badge">01</span><h3>Market Structure</h3><p>Understand trends, swing highs and swing lows.</p></div>
+<div class="trade-card"><span class="badge">02</span><h3>Support & Resistance</h3><p>Identify key market zones.</p></div>
+<div class="trade-card"><span class="badge">03</span><h3>Smart Money Concepts</h3><p>Study BOS, CHoCH, liquidity and order blocks.</p></div>
+<div class="trade-card"><span class="badge">04</span><h3>Risk Management</h3><p>Learn risk-to-reward and capital protection.</p></div>
+<div class="trade-card"><span class="badge">05</span><h3>Fibonacci</h3><p>Learn retracement and extension tools.</p></div>
+<div class="trade-card"><span class="badge">06</span><h3>Trading Psychology</h3><p>Develop discipline and patience.</p></div>
+</div>
+</section>
+
+<!-- COURSES -->
+<section class="page" id="courses">
+<div class="section-head"><h2>KOT Trading Academy</h2></div>
+<p class="muted">From basic knowledge to advanced trading concepts.</p>
+<div class="cards" style="margin-top:20px">
+<div class="course-card"><div class="number">01</div><span class="badge">BEGINNER</span><h3>Basic Crypto Course</h3><p>Cryptocurrency basics, candlesticks, support and resistance.</p><a href="https://t.me/kusal45">Contact Admin →</a></div>
+<div class="course-card"><div class="number">02</div><span class="badge">INTERMEDIATE</span><h3>Technical Analysis</h3><p>Chart patterns, Fibonacci, indicators and entry models.</p><a href="https://t.me/kusal45">Contact Admin →</a></div>
+<div class="course-card"><div class="number">03</div><span class="badge">ADVANCED</span><h3>SMC & ICT</h3><p>Liquidity, FVG, order blocks, BOS and CHoCH.</p><a href="https://t.me/kusal45">Contact Admin →</a></div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+<div class="section-head"><h2>My Account</h2></div>
+<div class="formbox">
+<h3>Member Login</h3>
+<p class="muted">Demo member login interface.</p>
+<form id="memberForm">
+<label>Email Address</label><input type="email" id="memberEmail" required placeholder="Enter email">
+<label>Password</label><input type="password" id="memberPassword" required placeholder="Enter password">
+<button class="btn green">Login</button>
+</form>
+<p id="memberMessage" class="muted"></p>
+</div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section class="page" id="adminLogin">
+<div class="section-head"><h2>Administrator Access</h2></div>
+<div class="formbox">
+<p class="muted">Login to manage website content.</p>
+<form id="adminForm">
+<label>Admin Password</label>
+<input type="password" id="adminPass" required placeholder="Admin password">
+<button class="btn">Access Dashboard</button>
+</form>
+<p id="adminMessage" class="muted"></p>
+</div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="page" id="admin">
+<div class="section-head"><h2>Admin Control Center</h2><span class="badge">ADMIN</span></div>
+
+<div class="formbox">
+<h3>Publish New Signal</h3>
+<form id="addSignal">
+<div class="formgrid">
+<div><label>Coin Pair</label><input name="pair" placeholder="BTC/USDT" required></div>
+<div><label>Direction</label><select name="direction"><option>LONG</option><option>SHORT</option></select></div>
+<div><label>Entry Price</label><input name="entry" required placeholder="Entry"></div>
+<div><label>Timeframe</label><input name="timeframe" placeholder="15M"></div>
+<div><label>Stop Loss</label><input name="sl" placeholder="Stop Loss"></div>
+<div><label>Take Profit</label><input name="tp" placeholder="Take Profit"></div>
+</div>
+<button class="btn green">Publish Signal</button>
+</form>
+</div>
+
+<div class="formbox">
+<h3>Publish Trading Result</h3>
+<form id="addResult">
+<label>Coin Pair</label><input name="pair" required placeholder="BTC/USDT">
+<label>Result Status</label>
+<select name="status"><option>PROFIT</option><option>LOSS</option><option>RUNNING</option></select>
+<label>Percentage</label><input name="percentage" placeholder="100%">
+<button class="btn">Publish Result</button>
+</form>
+</div>
+
+<div class="formbox">
+<h3>Manage Website</h3>
+<button class="btn secondary" onclick="deleteSignals()">Delete All Signals</button>
+<button class="btn secondary" onclick="deleteResults()">Delete All Results</button>
+<button class="btn" onclick="logout()">Logout Admin</button>
+</div>
+</section>
+
+</div>
+<footer>© 2026 K OFFICIAL TRADING COMMUNITY</footer>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const read=k=>JSON.parse(localStorage.getItem(k)||"[]");
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let admin=false;
+
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+
+function openTab(id){
+ if(id==="admin"&&!admin)id="adminLogin";
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".menu button[data-tab]").forEach(b=>{
+ b.classList.toggle("active",b.dataset.tab===id);
+ });
+ const selected=document.querySelector('.menu button[data-tab="'+id+'"]');
+ $("pageTitle").textContent=selected?selected.textContent.trim():id;
+ $("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+ render();
+}
+
+document.querySelectorAll(".menu button[data-tab]").forEach(b=>{
+ b.addEventListener("click",()=>openTab(b.dataset.tab));
+});
+
+$("memberForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ $("memberMessage").textContent="Demo login submitted. Connect Firebase for real member accounts.";
+});
+
+$("adminForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ // DEMO ONLY: Client-side passwords are not secure for a public website.
+ if($("adminPass").value==="KTrade123!"){
+ admin=true;
+ $("adminMenu").style.display="block";
+ $("adminMessage").textContent="Demo admin login successful.";
+ openTab("admin");
+ }else $("adminMessage").textContent="Incorrect password.";
+});
+
+$("addSignal").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!admin)return;
+ const signals=read("kot_new_signals");
+ signals.push({...Object.fromEntries(new FormData(e.target)),status:"ACTIVE"});
+ save("kot_new_signals",signals);
+ e.target.reset();
+ render();
+ alert("Signal added in this browser.");
+});
+
+$("addResult").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!admin)return;
+ const results=read("kot_new_results");
+ results.push(Object.fromEntries(new FormData(e.target)));
+ save("kot_new_results",results);
+ e.target.reset();
+ render();
+ alert("Result added in this browser.");
+});
+
+function makeSignalCard(s){
+ const el=document.createElement("article");
+ el.className="trade-card";
+ const h=document.createElement("h3");
+ h.textContent=s.pair+" / "+s.direction;
+ const badge=document.createElement("span");
+ badge.className="badge "+(s.direction==="SHORT"?"short":"");
+ badge.textContent=s.direction;
+ const p=document.createElement("p");
+ p.textContent="Timeframe: "+(s.timeframe||"-")+" | Entry: "+s.entry;
+ const p2=document.createElement("p");
+ p2.textContent="Stop Loss: "+(s.sl||"-")+" | Take Profit: "+(s.tp||"-");
+ el.append(h,badge,p,p2);
+ return el;
+}
+
+function render(){
+ const signals=read("kot_new_signals");
+ const results=read("kot_new_results");
+ $("totalSignals").textContent=signals.length;
+ $("activeSignals").textContent=signals.filter(s=>s.status==="ACTIVE").length;
+ $("totalWins").textContent=results.filter(r=>r.status==="PROFIT").length;
+ $("totalLoss").textContent=results.filter(r=>r.status==="LOSS").length;
+ $("resultProfit").textContent=results.filter(r=>r.status==="PROFIT").length;
+ $("resultLoss").textContent=results.filter(r=>r.status==="LOSS").length;
+
+ ["liveSignals","overviewSignals"].forEach(id=>{
+ const box=$(id);box.innerHTML="";
+ if(!signals.length){box.innerHTML='<div class="empty">No signals published yet.</div>';return}
+ signals.slice().reverse().forEach(s=>box.appendChild(makeSignalCard(s)));
+ });
+
+ const rows=$("historyRows");rows.innerHTML="";
+ signals.slice().reverse().forEach(s=>{
+ const tr=document.createElement("tr");
+ [s.pair,s.direction,s.entry,s.sl||"-",s.tp||"-",s.status||"ACTIVE"].forEach(v=>{
+ const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+ });
+ rows.appendChild(tr);
+ });
+
+ const resultBox=$("resultCards");resultBox.innerHTML="";
+ if(!results.length)resultBox.innerHTML='<div class="empty">No trading results published yet.</div>';
+ results.slice().reverse().forEach(r=>{
+ const card=document.createElement("article");card.className="trade-card";
+ const h=document.createElement("h3");h.textContent=r.pair;
+ const badge=document.createElement("span");
+ badge.className="badge "+(r.status==="LOSS"?"loss":r.status==="RUNNING"?"running":"");
+ badge.textContent=r.status;
+ const p=document.createElement("p");p.textContent="Result: "+(r.percentage||"-");
+ card.append(h,badge,p);resultBox.appendChild(card);
+ });
+}
+
+function deleteSignals(){
+ if(!admin)return;
+ if(confirm("Delete all signals?")){save("kot_new_signals",[]);render()}
+}
+function deleteResults(){
+ if(!admin)return;
+ if(confirm("Delete all results?")){save("kot_new_results",[]);render()}
+}
+function logout(){
+ admin=false;$("adminMenu").style.display="none";openTab("overview");
+}
+render();
+</script>
+</body>
+</html>
